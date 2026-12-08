@@ -14,6 +14,12 @@ Own the workflow: discover → interview missing facts → analyze or seed → p
 - Saving DESIGN.md does not authorize frontend implementation, token migration, renaming code references, archiving old files, commits, or installing dependencies.
 - Supporting skills must respect these user-requested boundaries. Borrow their relevant read/interview/extraction steps; do not execute an entire build/init/document flow if it would persist files early. Ask if a supporting workflow cannot operate within this boundary.
 
+## Questions in chat
+
+When a decision is needed, use the chat's structured question tool if available so the user can choose an option or type a different answer. Keep choices short and include a cancel/stop choice when the question controls whether to continue. For a final save decision, offer explicit **Approve saving this revision to this path** and **Cancel** choices; allow free-text changes in the same prompt. A preselected option, a submitted review, silence, or an earlier approval of the product brief is not approval to save.
+
+Wait for the user's actual answer before doing dependent work. Do not end the turn with a pending asynchronous question or infer consent after a timeout. If the structured control is unavailable, fails, or the user says it was not visible, immediately repeat the question in ordinary chat with numbered options and an invitation to write a custom response. Do not claim that buttons appeared unless the user can use them.
+
 ## 1. Discover context and choose a route
 
 Resolve the intended project or supplied document; use the current project when unambiguous. Start with AGENTS.md (also AGENT.md if present), README, PRODUCT/PRD/brand documents, user-provided context, and their relevant links. Locate DESIGN.md, tokens, CSS/theme configuration, and representative components. Read only relevant files. Keep confirmed facts, observed implementation, inferences, and undecided questions distinct; an existing file is evidence, not blanket approval.
@@ -66,7 +72,7 @@ Follow the canonical DESIGN.md headings and supported token types in the token s
 
 ## 5. Confirm and save
 
-Present the exact final draft (or complete readable artifact), revision, destination, material diff, remaining comments, and validation limits. Ask for explicit confirmation of that revision. If the user changes it, revise and confirm again. The review surface's submit action never writes or approves project files.
+Present the exact final draft (or complete readable artifact), revision, destination, material diff, remaining comments, and validation limits. Ask for explicit confirmation of that revision through the structured question flow above. If the user changes it, revise and confirm again. The review surface's submit action never writes or approves project files.
 
 Immediately before saving, verify source fingerprints with:
 
